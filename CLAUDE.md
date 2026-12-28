@@ -79,7 +79,8 @@ git submodule update --init          # fetches manuals/ (run once after cloning)
    and Sub-CPU Command Ledger.pdf` (the root of every disc game here).
 4. [docs/03_COMMANDS.md](docs/03_COMMANDS.md), [docs/04_MEMORY_MAPS.md](docs/04_MEMORY_MAPS.md),
    [docs/06_HARDWARE_RULES.md](docs/06_HARDWARE_RULES.md): this kit's commands, maps and the rules
-   learned on the console.
+   learned on the console. Then [docs/16](docs/16_MEMORY_THE_SH2_CAN_WRITE.md): the cart is 14 MB and
+   the SH2s can have writable memory through it - read it before trimming a game to fit SDRAM.
 5. Sega's manuals in `manuals/`: `32x_hardware_manual.pdf`, `Mega-CD_Hardware_Manual.pdf`; then the
    addenda and the rest of `manuals/` ([docs/08](docs/08_RESEARCH_INDEX.md) says what each is).
 6. The outside repositories: SGDK, then megadev, then kiloblaster-32x (rule 3).
