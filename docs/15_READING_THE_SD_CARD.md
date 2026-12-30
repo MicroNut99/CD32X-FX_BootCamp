@@ -31,7 +31,7 @@ Open with `CMD_F_FOPN` 0xC9 (mode 1 = read, then the path as a u16 length + byte
 | `CMD_ROM_PATH` 0x31 | **no reply** on this firmware (krikzz: v24+). Keep the archive in a fixed folder (`/EDSD/` worked) |
 | **bulk, card -> PSRAM** | **2 MB in 404 ms, ~5,000 KB/s** (four 512 KB commands); one **32 KB copy 7 ms**, **128 KB 26 ms**: under ~1 ms per command. FCI address = bank x 0x80000; `W` off is fine (the MCU's writes are not gated by it); the data right for the 68000 and both SH2s |
 | **FIFO, card -> 68000 RAM** | **157 KB/s** (256 KB in 1,626 ms, 512 B a command, RV = 1 only inside each block); the data right |
-| **SH2 cart reads during a bulk copy** | **all wrong** (43,904 of 43,904; `D0D0` seen), **even with RV = 0**; the copy is not harmed. The same reads with no copy running: 0 wrong of 43,008 |
+| **SH2 cart reads during a bulk copy into the same 8 MB chip** (rule 3) | **all wrong** (43,904 of 43,904; `D0D0` seen), **even with RV = 0**; the copy is not harmed. The same reads with no copy running: 0 wrong of 43,008 |
 
 ## 3. The rules for a game
 
@@ -39,7 +39,10 @@ Open with `CMD_F_FOPN` 0xC9 (mode 1 = read, then the path as a u16 length + byte
    never gcc's `clr.b` (it reads first).
 2. While RV = 1, both SH2s stay off the cart (their reads are garbage: `[edsave3]`, Super Hang-On FX docs/13) - SH2 code
    for those moments in SDRAM, interrupts masked or their handlers in SDRAM.
-3. **While a bulk copy runs, both SH2s stay off the cart too**, whatever RV is. That is the cost of the bulk way.
+3. **While a bulk copy runs, both SH2s stay off the 8 MB chip it writes to**, whatever RV is. Banks 0-15 are one chip, 16-27 the
+   other, and the other one can be read (console, 29 Dec 2026, SDCard-DeepStorage `writeprobe/`, run 5E32: 2 MB copied into banks 16-19
+   while an SH2 read bank 1 - 0 wrong of 140,352 words, the copy right and as fast as alone; into banks 8-11: 134,557 of 134,560 wrong).
+   The 68000 starts the copy, clears RV at once, and sets it again only to look whether the copy is over (rule 2).
 4. Read the status's high byte for "the MCU is there" (`A5`), the low byte only right after a command of the program's.
 5. A fixed folder for the files; don't rely on `CMD_ROM_PATH`.
 6. Never wait for ever: the MCU can be absent (another cart, an emulator).
