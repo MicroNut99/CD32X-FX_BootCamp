@@ -30,7 +30,7 @@ Open with `CMD_F_FOPN` 0xC9 (mode 1 = read, then the path as a u16 length + byte
 | The MCU | answers every command. `CMD_STATUS` = `A5xx`, and **xx is the result of the previous command** - at the start, `05` from the menu's last one, which is not an error of the program's. `DIR_LD "/"` 0 (the card is mounted) |
 | `CMD_ROM_PATH` 0x31 | **no reply** on this firmware (krikzz: v24+). Keep the archive in a fixed folder (`/EDSD/` worked) |
 | **bulk, card -> PSRAM** | **2 MB in 404 ms, ~5,000 KB/s** (four 512 KB commands); one **32 KB copy 7 ms**, **128 KB 26 ms**: under ~1 ms per command. FCI address = bank x 0x80000; `W` off is fine (the MCU's writes are not gated by it); the data right for the 68000 and both SH2s |
-| **FIFO, card -> 68000 RAM** | **157 KB/s** (256 KB in 1,626 ms, 512 B a command, RV = 1 only inside each block); the data right |
+| **FIFO, card -> 68000 RAM** | **157 KB/s** (256 KB in 1,626 ms, 512 B a command, RV = 1 only inside each block); the data right. **350 KB/s with 16 `move.b` in a row** (29 Dec 2026, SDCard-DeepStorage `writeprobe/`) |
 | **SH2 cart reads during a bulk copy into the same 8 MB chip** (rule 3) | **all wrong** (43,904 of 43,904; `D0D0` seen), **even with RV = 0**; the copy is not harmed. The same reads with no copy running: 0 wrong of 43,008 |
 
 ## 3. The rules for a game
@@ -42,6 +42,8 @@ Open with `CMD_F_FOPN` 0xC9 (mode 1 = read, then the path as a u16 length + byte
 3. **While a bulk copy runs, both SH2s stay off the 8 MB chip it writes to**, whatever RV is. Banks 0-15 are one chip, 16-27 the
    other, and the other one can be read (console, 29 Dec 2026, SDCard-DeepStorage `writeprobe/`, run 5E32: 2 MB copied into banks 16-19
    while an SH2 read bank 1 - 0 wrong of 140,352 words, the copy right and as fast as alone; into banks 8-11: 134,557 of 134,560 wrong).
+   A copy into the PRO's 512 KB SRAM chip (the MCU's `0x1000000`, an FPGA core's memory) takes neither: 0 of 25 million words wrong
+   (run 5E40, [Evolution5](../Evolution5.md) section 2).
    The 68000 starts the copy, clears RV at once, and sets it again only to look whether the copy is over (rule 2).
 4. Read the status's high byte for "the MCU is there" (`A5`), the low byte only right after a command of the program's.
 5. A fixed folder for the files; don't rely on `CMD_ROM_PATH`.
@@ -68,12 +70,10 @@ for that part of the frame can take ~32-64 KB a frame (~2 MB/s) without stopping
 | uncompressed video | 70 KB a frame | no |
 | CD-quality audio (16-bit stereo 44.1 kHz) | 176 KB/s | no (MD+ does music) |
 
-## 5. Not measured yet
+## 5. Measured since (it said "not measured yet" here; [Evolution5](../Evolution5.md) has the whole of it)
 
-- A copy *into* the card (`CMD_F_FWR` / `CMD_F_FWR_MEM`): saves larger than bank 31's 256 KB. Nothing was written to
-  the card in these runs.
-- Under a game's own cart core (`mega-pro.rbf`): the probe ran on the stock core. A custom core keeps krikzz's
-  `base_io` only if built from his tree; Super Hang-On FX's kit 7 got no MCU answer (its 68000 writes lost bytes then).
-- A cart core that shares the PSRAM between the MCU and the SH2s (krikzz's MegaColor player does this): the way to
-  copy while the SH2s keep reading the cart.
-- The X-series carts (X7, X3): no published game-side interface; the Pro's `0xA130D0` block is something else on the X7.
+- **A copy into the card** (29 Dec 2026): the 68000 writes 420-467 KB/s through the FIFO, the MCU 1,260-1,306 KB/s from the cart's memory;
+  a save of 8 KB, open + write + close, 24-32 ms. New files, writing at a file's end and new folders work.
+- **Under a game's own cart core** (21 Dec 2026): the MCU answers and the copy runs at the same speed, for a core built from krikzz's tree.
+- **Copying while the SH2s keep reading the cart** (29 Dec 2026): no special core needed, only the right chip (rule 3).
+- **The X series** (22-29 Dec 2026): the X7 and the X5 read their card by SPI at 939 and 932 KB/s; the X3 has not been run.

@@ -48,8 +48,8 @@ git submodule update --init          # fetches manuals/ (run once after cloning)
 
 7. **The Evolution files are required reading, in full and in order, before anything else in this
    repository: [Evolution1.md](Evolution1.md), then [Evolution2.md](Evolution2.md), then
-   [Evolution3.md](Evolution3.md), then [Evolution4.md](Evolution4.md).** Each is the
-   record of what a previous AI found after reading the whole kit. Evolution1 (29 Oct 2026, commit
+   [Evolution3.md](Evolution3.md), then [Evolution4.md](Evolution4.md), then [Evolution5.md](Evolution5.md).** The first four are
+   each the record of what a previous AI found after reading the whole kit. Evolution1 (29 Oct 2026, commit
    `9e9ca98`): what the stack is, how it boots, the contract for a game, the EverDrive PRO findings
    and the process rules, in one page. Evolution2 (29 Oct 2026, commit `cdab01b`): the mechanics as
    the source has them, the EDCD launcher step by step, the probes, the `sdcard/` kit, what Sega's and
@@ -63,14 +63,17 @@ git submodule update --init          # fetches manuals/ (run once after cloning)
    manuals and bulletins, SGDK, megadev and kiloblaster-32x read against the stack: what they confirm
    (RV holds SH2 cart reads on a real 32X), what they add (the RV reset fix, FIFO DMA from Word RAM
    only, the CD BIOS's top of work RAM, Sega's use of `0xA130F0` D15), why SGDK can't be used as it is,
-   and which reference copies are wrong. Start from them, not from the folder listing. A further full
+   and which reference copies are wrong. Evolution5 (29 Dec 2026) is not a full reading but what
+   two months of building and console tests added: games from the flash cart's SD card with no Sega CD (the Mega EverDrive
+   PRO, X7, X5), loading and music while the game runs, the FPGA sound core, saves, the link cable, and what earlier documents
+   had wrong. Start from them, not from the folder listing. A further full
    reading adds `Evolution<n+1>.md` and this rule names it; it never rewrites an earlier one.
 
 ## Reading order (a new AI learns this stack fastest this way)
 
 0. [Evolution1.md](Evolution1.md), [Evolution2.md](Evolution2.md), [Evolution3.md](Evolution3.md), then
    [Evolution4.md](Evolution4.md): the whole kit as last read,
-   and the list of what to distrust in the documents until it is fixed.
+   and the list of what to distrust in the documents until it is fixed. Then [Evolution5.md](Evolution5.md): what was found since.
 1. [README.md](README.md), then [docs/01_HOW_IT_BOOTS.md](docs/01_HOW_IT_BOOTS.md): what runs where,
    power-on to `main()`.
 2. The two must-read documents, in full: `manuals/CD32X_COMMAND_LEDGER_ADDITIONS.md`, then
