@@ -85,6 +85,8 @@ MD+ bit from the game does not get round it [C, DeepStorage `medpro/` 4b]. So:
 - **MD+** (docs/14): the music costs the SH2s nothing; no files. Saves go to bank 31. OutRun CD32X does this.
 - **The SD card's files**: levels, movies, saves in a file; the music through our own core (section 5). DOOM and Tomb Raider.
 - Put no `.cue` beside a game of the second kind.
+- A game of the second kind can still play a disc: with its music disc in a Sega CD, DOOM [C] and Tomb Raider (V12) [A] use the CD's audio, and the
+  SD card's without it. Know the disc by its number of tracks, or the wrong game's disc plays.
 
 ## 5. The sound core: `mega-pro.rbf`, kit 7
 
@@ -213,7 +215,7 @@ New in the kit since Evolution4: docs/14 (MD+, no Sega CD) with `mdplus/`, docs/
 
 ## 15. Still open
 
-- Tomb Raider V11, the first game with the music in the background: on the console. DOOM is to follow.
+- Tomb Raider V12, the first game with the music in the background: on the console. DOOM is to follow.
 - The same games on firmware v26.1206.
 - A level loaded into PSRAM 2 while the game plays on: measured, in no game yet. It needs a core that leaves that chip to the CPUs.
 - DOOM on the X5, Tomb Raider on the X5 and X7, both link cable games on a real cable, an X3.
