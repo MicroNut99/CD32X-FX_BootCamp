@@ -21,7 +21,7 @@ The measurements and the programs that made them are in
 4. **The PRO's FPGA gives a game sound without a Sega CD**: six effect voices and streamed stereo music from one `mega-pro.rbf`
    any 32X game can use. [C]
 5. **The X7 and the X5 can do the SD card too** (about 935 KB/s), but the game must do everything itself, and there is no FPGA
-   sound. The X3 should be as the X5; nobody has run it. A cheap EverDrive-MD V3 clone cannot. [C]
+   sound. The X3 does it as well (876 KB/s, a save kept in its file; a Genesis game, not run with a 32X yet). A cheap EverDrive-MD V3 clone cannot. [C]
 6. **MD+ and the SD card's file commands exclude each other.** A game picks one. [C]
 
 ## 2. The PRO's memory, and who may touch it when
@@ -138,7 +138,7 @@ only with `SEGA SSF` in the header and RV = 1 [C]:
 
 - Read speed is all in the loop: the same port gave 176 KB/s a byte at a time and 218 with a plain 16-bit loop.
 - **Saves**: write your own file's sectors in place, never the FAT. The X7 lost its save bank (31) at every power-off seen; the X5 kept
-  it. A player of an ordinary game on an X3 must press the cart's reset button, or the console's RESET if the cart has none, and wait for the menu before switching off.
+  it. A player of an ordinary game on an X3 must press the cart's reset button and wait for the menu before switching off.
 - Music and sampled effects need a Sega CD. DOOM ran on the X7 this way [C]; DOOM on the X5 and Tomb Raider on either are [A].
 - **The EverDrive-MD V3 clone** reads its card in its own menu only. Once a game starts the port is gone [C]: no use here.
 
@@ -218,5 +218,5 @@ New in the kit since Evolution4: docs/14 (MD+, no Sega CD) with `mdplus/`, docs/
 - Tomb Raider V12, the first game with the music in the background: on the console. DOOM is to follow.
 - The same games on firmware v26.1206.
 - A level loaded into PSRAM 2 while the game plays on: measured, in no game yet. It needs a core that leaves that chip to the CPUs.
-- DOOM on the X5, Tomb Raider on the X5 and X7, both link cable games on a real cable, an X3.
+- DOOM on the X5, Tomb Raider on the X5 and X7, both link cable games on a real cable, an X3 with a 32X.
 - From Evolution4: its item 7 (how a Word RAM DMA to the VDP must end), and `hello/` in ares with the owner's BIOS and disc.
