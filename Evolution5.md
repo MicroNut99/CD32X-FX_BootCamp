@@ -21,7 +21,7 @@ The measurements and the programs that made them are in
 4. **The PRO's FPGA gives a game sound without a Sega CD**: six effect voices and streamed stereo music from one `mega-pro.rbf`
    any 32X game can use. [C]
 5. **The X7 and the X5 can do the SD card too** (about 935 KB/s), but the game must do everything itself, and there is no FPGA
-   sound. The X3 does it as well (876 KB/s, a save kept in its file; a Genesis game, not run with a 32X yet). A cheap EverDrive-MD V3 clone cannot. [C]
+   sound. The X3 does it as well (944 KB/s in the same test, a save kept in its file; a Genesis game, not run with a 32X yet). A cheap EverDrive-MD V3 clone cannot. [C]
 6. **MD+ and the SD card's file commands exclude each other.** A game picks one. [C]
 
 ## 2. The PRO's memory, and who may touch it when
