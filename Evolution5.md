@@ -138,7 +138,7 @@ only with `SEGA SSF` in the header and RV = 1 [C]:
 
 - Read speed is all in the loop: the same port gave 176 KB/s a byte at a time and 218 with a plain 16-bit loop.
 - **Saves**: write your own file's sectors in place, never the FAT. The X7 lost its save bank (31) at every power-off seen; the X5 kept
-  it. A player of an ordinary game on an X3 must press the cart's reset button and wait for the menu before switching off.
+  it. A player of an ordinary game on an X3 must press the console's RESET (an X3 has no button of its own, by a dealer's table) and wait for the menu before switching off.
 - Music and sampled effects need a Sega CD. DOOM ran on the X7 this way [C]; DOOM on the X5 and Tomb Raider on either are [A].
 - **The EverDrive-MD V3 clone** reads its card in its own menu only. Once a game starts the port is gone [C]: no use here.
 
